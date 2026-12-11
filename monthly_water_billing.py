@@ -457,6 +457,7 @@ def create_bills(
             ws.append(["Common cost adjustment", common_adjustment])
             ws.append(["Total society billing pool", target_billing_total])
         ws.append(["Common cost per flat", summary["Solar as common per flat"] + summary["Common facility per flat"] + common_adj_per_flat])
+        ws.cell(ws.max_row, 2).number_format = "#,##0.00"
         ws.append(["Total flats billed", summary["Flat count"]])
 
         if is_society:
@@ -509,13 +510,24 @@ def create_bills(
                     row = [name, record["Previous Reading"], record["Current Reading"], record["Consumption"], individual_cost, common_cost, gross_total]
                 current_consumption = float(record["Consumption"])
                 last_month = previous_consumption.get(name, 0.0)
-                row += [last_month, current_consumption - last_month, (current_consumption - last_month) / last_month if last_month else "", summary["Individual consumption"] / summary["Flat count"], current_consumption - summary["Individual consumption"] / summary["Flat count"]]
+                mean_consumption = summary["Individual consumption"] / summary["Flat count"]
+                pct_change = round((current_consumption - last_month) / last_month, 4) if last_month else ""
+                row += [last_month, current_consumption - last_month, pct_change, round(mean_consumption, 2), round(current_consumption - mean_consumption, 2)]
             else:
                 if has_adjustments:
                     row = [name, record["Previous Reading"], record["Current Reading"], record["Consumption"], individual_cost, common_cost, adjustment_val, net_payable]
                 else:
                     row = [name, record["Previous Reading"], record["Current Reading"], record["Consumption"], individual_cost, common_cost, gross_total]
             ws.append(row)
+            if is_society:
+                data_row = ws.max_row
+                pct_col = len(headers) - 2
+                mean_col = len(headers) - 1
+                vs_mean_col = len(headers)
+                if pct_change != "":
+                    ws.cell(data_row, pct_col).number_format = "0.00%"
+                ws.cell(data_row, mean_col).number_format = "#,##0.00"
+                ws.cell(data_row, vs_mean_col).number_format = "#,##0.00"
 
         first_data = header_row + 1
         last_data = header_row + len(records)

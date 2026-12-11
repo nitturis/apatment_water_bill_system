@@ -7,7 +7,7 @@
   },
   "vendors": {
     "KAVERI": {
-      "rate_per_tank": 740,
+      "rate_per_tank": 750,
       "litres_per_tank": 700
     },
     "KIRAN": {
@@ -17,7 +17,7 @@
   },
   "solar": {
     "prefix": "SOLAR_",
-    "faulty_series": ["03", "06", "09", "10", "11", "14", "18", "22"]
+    "faulty_series": ["03", "06", "09", "10", "11", "12", "14", "18", "22"]
   },
   "common": {
     "prefix": "Common_"

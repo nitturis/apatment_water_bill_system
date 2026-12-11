@@ -24,7 +24,7 @@ The automation must stop and report missing dependencies before creating bills. 
 - Vendor rates and the faulty-solar policy in this file.
 
 Current vendor policy:
-- **KAVERI:** ₹740 per tank, 700 litres per tank.
+- **KAVERI:** ₹750 per tank, 700 litres per tank. (Updated Nov 2026; was ₹740 previously.)
 - **KIRAN:** ₹950 per tank, 700 litres per tank.
 - **Borewell litres:** total meter consumption minus tanker litres; borewell cost is ₹0 unless the MC adds a cost policy.
 
@@ -66,7 +66,7 @@ Environment setup: use `python3 -m venv .venv`, activate it, and install `requir
   - Ground: 21 meters (G01-G23, excluding G04, G06)
   - 1st-4th Floors: 23 meters each (X01-X23 where X is floor number)
 - **Solar Water Meters**: [To be documented] - captures solar tank water usage
-  - **Known non-working/faulty solar series**: 03, 06, 09, 10, 11, 14, 18, 22
+  - **Known non-working/faulty solar series**: 03, 06, 09, 10, 11, 12, 14, 18, 22
   - These faulty solar meters must be handled using the selected monthly fill strategy: **mean**, **median**, or **no correction**
 - **Common Facility Meters**: 3 meters for building-wide cleaning/maintenance
   - Common_G01, Common_G02, Common_101
@@ -169,7 +169,7 @@ Tracks all member-specific credits/debits, society-wide common recoveries/rebate
   
 - [ ] **Solar Meter Distribution Analysis**:
   - Calculate total solar consumption
-  - Identify non-working solar meter series; current known list: **03, 06, 09, 10, 11, 14, 18, 22**
+  - Identify non-working solar meter series; current known list: **03, 06, 09, 10, 11, 12, 14, 18, 22**
   - Select faulty solar meter fill strategy: **mean**, **median**, or **no correction**
   - Decide: **Distribute to all flats equally (A)** OR **Distribute floor-wise (B)**
   - Document reasoning
@@ -196,7 +196,7 @@ Use this decision before calculating Strategy A or Strategy B.
 | **Mean correction** | Replace each faulty solar series consumption with the average consumption of working solar series | Use when working solar meters are broadly similar and no extreme outliers exist |
 | **Median correction** | Replace each faulty solar series consumption with the median consumption of working solar series | Use when one or more working solar meters have very high/low outliers |
 
-**Current known faulty solar series**: 03, 06, 09, 10, 11, 14, 18, 22
+**Current known faulty solar series**: 03, 06, 09, 10, 11, 12, 14, 18, 22
 
 **Default recommendation**: Use **median correction** for the known faulty solar series. This is the society's established monthly billing strategy unless the MC explicitly changes the policy.
 
@@ -365,6 +365,7 @@ In both the master Society bill and the resident NoBroker Hood bill, the `Adjust
 | 09 | SOLAR_G09 | Non-working/faulty | Apply selected fill strategy |
 | 10 | SOLAR_G10 | Non-working/faulty | Apply selected fill strategy |
 | 11 | SOLAR_G11 | Non-working/faulty | Apply selected fill strategy |
+| 12 | SOLAR_G12 | Non-working/faulty | Apply selected fill strategy |
 | 14 | SOLAR_G14 | Non-working/faulty | Apply selected fill strategy |
 | 18 | SOLAR_G18 | Non-working/faulty | Apply selected fill strategy |
 | 22 | SOLAR_G22 | Non-working/faulty | Apply selected fill strategy |
@@ -417,7 +418,7 @@ Include in each month's billing file:
   - Check for extra or missing digits (e.g. 4-digit reading on a 3-digit meter)
   - Verify compensating 2-month swings against historical flat averages
 - [ ] Analyze solar meter efficiency and verify working vs non-working series
-- [ ] Confirm known non-working solar series list (03, 06, 09, 10, 11, 14, 18, 22) and median fill strategy
+- [ ] Confirm known non-working solar series list (03, 06, 09, 10, 11, 12, 14, 18, 22) and median fill strategy
 - [ ] Document unusual readings in `*_input_review.json` or workbook notes
 
 ### Week 3: Billing Execution & Ledger Reconciliation
@@ -527,7 +528,7 @@ No output from this command means the comparison wording was not found in the PD
 
 ### Question 2A: How to Handle Non-working Solar Meters?
 
-Known non-working solar series: **03, 06, 09, 10, 11, 14, 18, 22**
+Known non-working solar series: **03, 06, 09, 10, 11, 12, 14, 18, 22**
 
 **Option 1: No correction**
 - Ignore faulty solar readings for the month
@@ -578,7 +579,7 @@ If < 3% → Reduce solar cost allocation to that % instead of flat share
 5. Get technician quote for repair
 
 ### Scenario 2A: Solar Meter Is in Known Faulty List
-1. Confirm the series is in the known list: 03, 06, 09, 10, 11, 14, 18, 22
+1. Confirm the series is in the known list: 03, 06, 09, 10, 11, 12, 14, 18, 22
 2. Do not use the raw faulty reading for billing
 3. Choose monthly fill strategy: no correction, mean, or median
 4. Record the chosen fill strategy in Billing Summary and Series Summary
